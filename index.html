@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Campaign Pulse turns a campaign into one clear daily action with visible shared impact." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>Campaign Pulse</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeButton" aria-label="Go home">
+        <span class="brand-mark">CP</span>
+        <span class="brand-copy">
+          <strong>Campaign Pulse</strong>
+          <small>Make one action count.</small>
+        </span>
+      </button>
+
+      <div class="top-actions">
+        <span id="modeBadge" class="mode-badge">Local</span>
+        <button class="icon-button" id="installButton" hidden>Install</button>
+      </div>
+    </header>
+
+    <main id="app" aria-live="polite"></main>
+
+    <nav class="bottom-nav" id="bottomNav" hidden>
+      <button data-view="campaign" class="active">
+        <span>▣</span><small>Campaign</small>
+      </button>
+      <button data-view="impact">
+        <span>↗</span><small>Impact</small>
+      </button>
+      <button data-view="profile">
+        <span>●</span><small>Me</small>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="completeDialog">
+    <form method="dialog" id="completeForm" class="dialog-card">
+      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <p class="eyebrow">Complete mission</p>
+      <h2 id="dialogMission">Mission</h2>
+
+      <label>
+        What did you do?
+        <textarea id="proofNote" maxlength="180" placeholder="Add a short proof or reflection." required></textarea>
+      </label>
+
+      <label>
+        Impact amount
+        <input id="impactAmount" type="number" min="1" max="9999" value="1" required />
+      </label>
+
+      <button class="primary-button" value="default" type="submit">Count my impact</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
